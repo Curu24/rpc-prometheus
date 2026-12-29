@@ -165,6 +165,17 @@ scrape_configs:
         - '{job="turboflakes", __name__=~".*substrate_rpc_calls_sta.*"}'
     static_configs:
       - targets: ['prom.rpc.turboflakes.io']
+  # Willow
+  - job_name: "Willow"
+    scrape_interval: 15s
+    honor_labels: true
+    metrics_path: "/federate"
+    scheme: https
+    params:
+      "match[]":
+        - '{job="Willow", __name__=~".*substrate_rpc_calls_sta.*"}'
+    static_configs:
+      - targets: ['polkadot-metrics.willow.tech']
   # RubyNodes
   - job_name: "rubynodes"
     scrape_interval: 15s
